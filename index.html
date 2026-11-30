@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SK Trainers</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SK Trainers">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EFE7DA">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #EFE7DA; overflow: hidden; }
+  body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; background: #EFE7DA; }
+  #wait { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .3s ease-out; }
+  #wait img { width: 96px; height: 96px; border-radius: 22px; }
+  #wait.off { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="wait"><img src="icon-180.png" alt=""></div>
+<iframe id="app" name="skapp" title="SK Trainers" allow="clipboard-write; fullscreen"></iframe>
+<form id="cf" method="post" target="skapp" hidden><input type="hidden" name="coach" id="ck"><input type="hidden" name="sk" value="1"></form>
+<script>
+// דף הפתיחה SK Trainers: האפליקציה של שקד בתוך מסגרת אחת על כל המסך.
+// מסך הכניסה שולח לכאן את קוד המאמן (רק אחרי שהשרת אישר אותו), והדף פותח את לוח המאמן בתוך המסגרת.
+var EXEC = 'https://script.google.com/macros/s/AKfycby64POSVfjve9cZwtwPD4_z9g2w9bWwun8rX4d4Y1xIp0sxDzBQ3kxW6XfLumgxwn_G/exec';
+var app = document.getElementById('app'), wait = document.getElementById('wait');
+app.addEventListener('load', function () { wait.className = 'off'; });
+app.src = EXEC + '?sk=1';
+window.addEventListener('message', function (ev) {
+  if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin)) return;
+  var c = ev.data && ev.data.skCoach;
+  if (typeof c !== 'string' || !c || c.length > 100) return;
+  var f = document.getElementById('cf'); f.action = EXEC;
+  document.getElementById('ck').value = c; f.submit();
+  document.getElementById('ck').value = '';
+});
+</script>
+</body>
+</html>
