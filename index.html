@@ -26,16 +26,25 @@
 <div id="wait"><img src="icon-180.png" alt=""></div>
 <iframe id="app" name="skapp" title="SK Trainers" allow="clipboard-write; fullscreen"></iframe>
 <form id="cf" method="post" target="skapp" hidden><input type="hidden" name="coach" id="ck"><input type="hidden" name="sk" value="1"></form>
+<form id="df" method="post" target="skapp" hidden><input type="hidden" name="skdev" id="dk"><input type="hidden" name="sk" value="1"></form>
 <script>
 // דף הפתיחה SK Trainers: האפליקציה של שקד בתוך מסגרת אחת על כל המסך.
 // מסך הכניסה שולח לכאן את קוד המאמן (רק אחרי שהשרת אישר אותו), והדף פותח את לוח המאמן בתוך המסגרת.
 var EXEC = 'https://script.google.com/macros/s/AKfycby64POSVfjve9cZwtwPD4_z9g2w9bWwun8rX4d4Y1xIp0sxDzBQ3kxW6XfLumgxwn_G/exec';
+if (location.hostname === 'localhost') EXEC = 'https://script.google.com/macros/s/AKfycbyO5CUpTxmrxcJ0lUWX9ABWySjTaRBCZ_mrMbuB2mVgnqZhzmUfMQmWLOd0pbZQsmuI/exec'; // בדיקה במחשב: גרסת הבדיקה
 var app = document.getElementById('app'), wait = document.getElementById('wait');
 app.addEventListener('load', function () { wait.className = 'off'; });
-app.src = EXEC + '?sk=1';
+// המכשיר זכור (אסימון מהשרת, לא קוד המאמן): נפתח ישר ללוח המאמן. אחרת – מסך הכניסה.
+var DEV = 'sk-trainers-device', tok = null;
+try { tok = localStorage.getItem(DEV); } catch (e) {}
+if (tok) { var df = document.getElementById('df'); df.action = EXEC; document.getElementById('dk').value = tok; df.submit(); document.getElementById('dk').value = ''; }
+else app.src = EXEC + '?sk=1';
 window.addEventListener('message', function (ev) {
   if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin)) return;
-  var c = ev.data && ev.data.skCoach;
+  var d = ev.data || {};
+  if (typeof d.skDev === 'string' && /^[a-f0-9]{64}$/.test(d.skDev)) { try { localStorage.setItem(DEV, d.skDev); } catch (e) {} return; }
+  if (d.skDevClear) { try { localStorage.removeItem(DEV); } catch (e) {} return; }
+  var c = d.skCoach;
   if (typeof c !== 'string' || !c || c.length > 100) return;
   var f = document.getElementById('cf'); f.action = EXEC;
   document.getElementById('ck').value = c; f.submit();
