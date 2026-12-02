@@ -18,12 +18,12 @@
   body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
   iframe { display: block; width: 100%; height: 100%; border: 0; background: #F2ECE2; }
   #wait { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .3s ease-out; }
-  #wait img { width: 96px; height: 96px; border-radius: 22px; }
+  #wait img { width: min(260px, 60vw); height: auto; }
   #wait.off { opacity: 0; }
 </style>
 </head>
 <body>
-<div id="wait"><img src="icon-180.png" alt=""></div>
+<div id="wait"><img src="splash.png" alt="SK"></div>
 <iframe id="app" name="skapp" title="SK Trainers" allow="clipboard-write; fullscreen"></iframe>
 <form id="cf" method="post" target="skapp" hidden><input type="hidden" name="coach" id="ck"><input type="hidden" name="sk" value="1"></form>
 <form id="df" method="post" target="skapp" hidden><input type="hidden" name="skdev" id="dk"><input type="hidden" name="sk" value="1"></form>
